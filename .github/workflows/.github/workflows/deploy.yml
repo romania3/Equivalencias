@@ -1,0 +1,51 @@
+# Nome do workflow
+name: Deploy Vite no GitHub Pages
+
+# Quando rodar
+on:
+  # Rodar sempre que houver um push para a branch "principal"
+  push:
+    branches: [ "principal" ]
+
+# Permissões necessárias
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Tarefas
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      # 1. Baixa o código
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # 2. Configura o Node.js (para rodar o Vite)
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # 3. Instala as dependências
+      - name: Install dependencies
+        run: npm install
+
+      # 4. "Compila" o projeto (cria a pasta /dist)
+      - name: Build project
+        run: npm run build
+
+      # 5. Configura o GitHub Pages
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v4
+
+      # 6. Faz o upload da pasta 'dist' (que o 'npm run build' criou)
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: './dist' 
+
+      # 7. Publica no GitHub Pages
+      - name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v4
