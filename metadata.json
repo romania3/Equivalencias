@@ -1,0 +1,5 @@
+{
+  "name": "Gerador de Slides de Questões",
+  "description": "Uma aplicação para visualizar questões de concurso em formato de apresentação de slides, extraídas de um documento PDF.",
+  "requestFramePermissions": []
+}
