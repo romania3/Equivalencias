@@ -5,7 +5,7 @@ name: Deploy Vite no GitHub Pages
 on:
   # Rodar sempre que houver um push para a branch "principal"
   push:
-    branches: [ "principal" ]
+    branches: [ "main" ]
 
 # Permissões necessárias
 permissions:
